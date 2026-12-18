@@ -361,3 +361,9 @@ MIT License
 ## Developer
 
 **dev/creator = tubakhxn**
+## My contributions
+- Set up and ran the project on Windows with a clean virtual environment.
+- Found that OpenCV 5 crashes the Kalman filter (`kf.predict()`), and fixed it by pinning `opencv-python<5` in a new `requirements.txt`.
+- Ran the demo pipeline and documented how to run it:
+  `pip install -r requirements.txt` then `python main.py`
+- Original project by tubakhxn: https://github.com/tubakhxn/Drone-Landing-Perception-System
