@@ -375,3 +375,5 @@ Tested on a 1920x1080, 30 fps drone clip (215 frames, downscaled to 1280x720 for
 - Processing time: 76 seconds (about 2.8 FPS on a laptop CPU, slower than real time)
 - The drone was tracked from start to finish on this clip.
 - The on-screen confidence value is the tracker's internal score, not a measured accuracy.
+## Known limitation
+In the first second of the test clip, the tracking box lagged behind the aircraft and sat on empty sky, even though the on-screen confidence was about 75%. The tracker smooths the box over time, so fast or newly appearing objects can be tracked late. The confidence value is the tracker's internal score, not a measured accuracy.
