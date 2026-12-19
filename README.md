@@ -363,17 +363,21 @@ MIT License
 **dev/creator = tubakhxn**
 ## My contributions
 - Set up and ran the project on Windows with a clean virtual environment.
-- Found that OpenCV 5 crashes the Kalman filter (`kf.predict()`), and fixed it by pinning `opencv-python<5` in a new `requirements.txt`.
-- Ran the demo pipeline and documented how to run it:
-  `pip install -r requirements.txt` then `python main.py`
+- Resolved an OpenCV 5 crash in the Kalman filter (`kf.predict()`) by pinning `opencv-python<5` in a new `requirements.txt`.
+- Added per-frame telemetry CSV export (`output/demo_telemetry.csv`) to demo mode in `main.py`.
+- Benchmarked the pipeline on real footage and documented setup and limitations.
 - Original project by tubakhxn: https://github.com/tubakhxn/Drone-Landing-Perception-System
-- ## Demo
+
+## Demo
 ![Demo](demo.png)
 
 ## Test results
-Tested on a 1920x1080, 30 fps drone clip (215 frames, downscaled to 1280x720 for processing).
-- Processing time: 76 seconds (about 2.8 FPS on a laptop CPU, slower than real time)
-- The drone was tracked from start to finish on this clip.
+Tested on a 1920x1080, 30 fps aerial aircraft clip (215 frames, downscaled to 1280x720 for processing).
+- Processing time: 76.2 seconds (~2.8 FPS on a laptop CPU, slower than real time).
+- The target was tracked reliably after the initial lock-on period.
 - The on-screen confidence value is the tracker's internal score, not a measured accuracy.
+
 ## Known limitation
-In the first second of the test clip, the tracking box lagged behind the aircraft and sat on empty sky, even though the on-screen confidence was about 75%. The tracker smooths the box over time, so fast or newly appearing objects can be tracked late. The confidence value is the tracker's internal score, not a measured accuracy.
+In the first second of the test clip (frame 34), the tracking box lagged behind the aircraft and sat on empty sky, even though on-screen confidence showed ~75%. Because the tracker smooths positions over time, fast or newly appearing targets can lag before locking on.
+
+![Failure case](screeenshot.png)
