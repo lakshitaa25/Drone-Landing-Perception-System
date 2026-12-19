@@ -367,3 +367,11 @@ MIT License
 - Ran the demo pipeline and documented how to run it:
   `pip install -r requirements.txt` then `python main.py`
 - Original project by tubakhxn: https://github.com/tubakhxn/Drone-Landing-Perception-System
+- ## Demo
+![Demo](demo.png)
+
+## Test results
+Tested on a 1920x1080, 30 fps drone clip (215 frames, downscaled to 1280x720 for processing).
+- Processing time: 76 seconds (about 2.8 FPS on a laptop CPU, slower than real time)
+- The drone was tracked from start to finish on this clip.
+- The on-screen confidence value is the tracker's internal score, not a measured accuracy.
