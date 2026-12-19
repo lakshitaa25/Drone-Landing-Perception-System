@@ -380,4 +380,4 @@ Tested on a 1920x1080, 30 fps aerial aircraft clip (215 frames, downscaled to 12
 ## Known limitation
 In the first second of the test clip (frame 34), the tracking box lagged behind the aircraft and sat on empty sky, even though on-screen confidence showed ~75%. Because the tracker smooths positions over time, fast or newly appearing targets can lag before locking on.
 
-![Failure case](screeenshot.png)
+![Failure case](Screenshot 2026-12-19 202412.png)
