@@ -1131,11 +1131,11 @@ def _synth_background(w, h, seed=7):
 
 
 def run_demo():
+    import csv
     ensure_dirs()
     duration_sec = 13.0
     fps = 30
     n_frames = int(duration_sec * fps)
-
 
     target_w, target_h = 1280, 720
     bg = _synth_background(target_w, target_h)
@@ -1145,7 +1145,6 @@ def run_demo():
     out_path = os.path.join("output", "demo_perception.mp4")
     writer = open_writer(out_path, fps, (w, h))
 
-  
     start = (w * 0.28, h * 0.20)
     end = (w * 0.52, h * 0.40)
     drone_start_size = (w * 0.045, w * 0.045 * 0.55)
@@ -1162,6 +1161,7 @@ def run_demo():
     wobble_y = rng.normal(0, 1, n_frames).cumsum()
     wobble_y = wobble_y / (np.max(np.abs(wobble_y)) + 1e-6)
 
+    csv_rows = []
     print(f"[demo] Rendering {n_frames} frames ({duration_sec:.0f}s @ {fps}fps) -> {out_path}")
 
     zoom_amt = 0.06
@@ -1190,6 +1190,12 @@ def run_demo():
             tracker.scale_trend(), t_sec) if tracker.is_visible else None
         corridor = corridor_engine.update(tracker.last_center, tracker.last_size, t_sec)
 
+        if telemetry:
+            row = {"frame": i, "time_sec": round(t_sec, 2), "state": tracker.state}
+            for k, v in telemetry.items():
+                row[k] = round(v, 2)
+            csv_rows.append(row)
+
         rendered = hud.render(frame, tracker, telemetry, corridor, t_sec, real_fps=fps)
         writer.write(rendered)
 
@@ -1197,6 +1203,15 @@ def run_demo():
             print(f"[demo] frame {i}/{n_frames} state={tracker.state}")
 
     writer.release()
+
+    csv_path = os.path.join("output", "demo_telemetry.csv")
+    if csv_rows:
+        with open(csv_path, "w", newline="") as f:
+            csv_writer = csv.DictWriter(f, fieldnames=csv_rows[0].keys())
+            csv_writer.writeheader()
+            csv_writer.writerows(csv_rows)
+        print(f"[csv] Saved telemetry -> {csv_path}")
+
     print(f"[done] Demo saved -> {out_path}")
     return out_path
 
